@@ -1,12 +1,24 @@
-# Garage Door Portal
+# Garage Door — Premium Client Demo
 
-Premium responsive website and lightweight operations portal for Garage Door, using the supplied navy, metallic silver and orange brand direction.
+A polished, responsive, dependency-free HTML/CSS/JavaScript website and lightweight portal preview using the supplied Garage Door logo and navy, metallic silver and orange visual direction.
 
-## Application
-- Home, Services, Gallery, About Us, Contact and Booking pages
-- Analytics dashboard UI
-- Service reminder management UI
-- Configurable Google Reviews, social links, chatbot and Calendly integration points
+## Demo pages
+- Home — service highlights, illustrative customer reviews, quote/booking CTAs and chatbot preview
+- Services — repair, installation, maintenance, automation, residential and commercial service cards
+- Gallery — before-and-after sample showcase
+- About Us — brand story and service approach
+- Contact Us — interactive enquiry form with demo-only confirmation
+- Booking — sample booking confirmation flow (does not create a real appointment)
+- Analytics — dashboard with clearly labelled illustrative metrics
+- Service Reminders — sample records with search, filters, add, complete and delete actions
 
-## Development
-This repository is bootstrapped as a static, dependency-free web application. See `docs/IMPLEMENTATION.md` for setup and configuration notes.
+## Run
+Open `index.html` in a browser or serve this folder using any static HTTP server. No dependencies, build tools, backend or external account credentials are required.
+
+## Demo data notice
+All review content, customer names, ratings, analytics metrics, reminder records, booking confirmations and gallery images are illustrative. They are for client demonstration only and are not verified business data or real customer projects. Do not enter real customer personal information.
+
+## After client approval
+A separate production phase can implement the backend and production frontend, including secure enquiry APIs, authentication/roles, database persistence, real Google review integration, Calendly embed/webhooks, AI chatbot service, GA4 reporting, reminder scheduling and email/SMS delivery, audit logs, privacy controls, monitoring, backups and automated tests.
+
+See `docs/IMPLEMENTATION.md` for the detailed demo boundaries and production checklist.
