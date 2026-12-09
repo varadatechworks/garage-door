@@ -22,3 +22,7 @@ All review content, customer names, ratings, analytics metrics, reminder records
 A separate production phase can implement the backend and production frontend, including secure enquiry APIs, authentication/roles, database persistence, real Google review integration, Calendly embed/webhooks, AI chatbot service, GA4 reporting, reminder scheduling and email/SMS delivery, audit logs, privacy controls, monitoring, backups and automated tests.
 
 See `docs/IMPLEMENTATION.md` for the detailed demo boundaries and production checklist.
+
+
+## Free client demo hosting
+See [DEPLOYMENT.md](DEPLOYMENT.md) for step-by-step instructions to publish a free preview on Cloudflare Pages (recommended) or Netlify. The static site has no build command; publish the repository root (`.`).
