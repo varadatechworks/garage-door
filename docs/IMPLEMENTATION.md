@@ -1,0 +1,37 @@
+# Garage Door Portal — Client Demo
+
+## Purpose
+A static HTML/CSS/JavaScript demonstration for client review. The interface is designed to present the intended customer website and selected portal concepts before backend or third-party integration work is approved. It has no build step, package dependencies, server, database or production credentials.
+
+## Page-by-page experience
+- **Home:** premium navy/orange hero, service discovery cards, quick booking preview, value proposition, gallery teasers, fictional review cards, contact CTA and scripted chatbot.
+- **Services:** six service categories with imagery, service descriptions and enquiry links.
+- **Gallery:** filterable residential/commercial inspiration gallery. All images are stock placeholders, not completed customer jobs.
+- **About Us:** service philosophy, principles and values. Company history, team credentials and warranties require client confirmation.
+- **Contact Us:** responsive enquiry form with required fields and a demo-only local confirmation. The form does not submit or persist data.
+- **Booking:** service, date, preferred time and suburb selection followed by a sample summary. It does not connect to Calendly or create an appointment.
+- **Analytics Dashboard:** illustrative visitor, page-view, enquiry, booking-interest, traffic-source and engagement figures. Refresh is local mock behaviour, not a GA4 query.
+- **Service Reminders:** fictional records with search, status filtering, add, complete, delete and reset. Records are stored in browser localStorage and are not sent to a server.
+- **Privacy, Terms and Sitemap:** placeholder informational pages and working footer destinations.
+- **Chat assistant:** scripted keyword-based responses. It is not an AI service and does not transmit messages.
+
+## Design and responsive behaviour
+- Shared navy, warm orange, white and neutral palette; consistent typography, spacing, cards and calls to action.
+- Responsive layouts for desktop, tablet and mobile breakpoints.
+- Mobile navigation, visible keyboard focus, skip-to-content link, semantic labels and reduced-motion support.
+- Demo labels on review, analytics, booking and reminder areas to avoid presenting sample content as live business data.
+
+## Run locally
+Open `index.html` in a browser or serve the repository root using any static HTTP server. No package installation or build step is required.
+
+## Demo data and safety
+All review names, ratings, counts, analytics figures, reminder records, booking confirmations and gallery imagery are fictional/illustrative. Do not represent them as verified business results or completed projects. Do not enter real customer personal information. The reminder feature uses browser localStorage for fictional sample records; users can reset the sample list. No form data or chat messages are sent to an external service.
+
+## Business details requiring confirmation
+Before client presentation as a factual business website, confirm the operating entity and trading name, phone number, email, service suburbs, trading hours, licences/qualifications, insurance statements, warranties, pricing approach, service terms, privacy policy, social profile URLs and approved project photos/reviews. Current contact and business details are placeholders in `assets/js/config.js`.
+
+## Production phase after approval
+Create a separately scoped production implementation with secure enquiry APIs, validation and abuse protection, authentication and role-based access, database-backed customer/reminder records, consent and retention controls, approved Google Business Profile/reviews integration, Calendly embed/webhooks, server-side AI provider proxy with protected secrets and rate limiting, GA4 reporting, email/SMS notification provider, audit logs, backups, monitoring and automated tests. Do not put API keys or customer data in this static repository.
+
+## Hosting
+Netlify Free is selected for the client demo. See [DEPLOYMENT.md](../DEPLOYMENT.md). Connect the GitHub repository, use the feature branch for the initial preview, leave the build command blank and publish the repository root (`.`). Cloudflare is reserved for the future production portal.
