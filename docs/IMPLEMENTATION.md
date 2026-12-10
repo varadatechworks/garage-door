@@ -4,7 +4,7 @@
 A static HTML/CSS/JavaScript demonstration for client review. The interface is designed to present the intended customer website and selected portal concepts before backend or third-party integration work is approved. It has no build step, package dependencies, server, database or production credentials.
 
 ## Reference review
-The public Jack Garage Door website was reviewed for customer-journey patterns: repair-led messaging, direct quote/contact actions, clear service taxonomy (cables, springs, motors, servicing), offer/inclusion layouts, practical FAQs, service-area clarity and a direct review action. No third-party business identity, prices, contact details, reviews or photos have been copied.
+The public Jack Garage Door website was reviewed for customer-journey patterns: repair-led messaging, direct quote/contact actions, clear service taxonomy (cables, springs, motors, servicing), offer/inclusion layouts, practical FAQs, service-area clarity and a direct review action. The client authorised use of the reference's published location, contact details, service list and linked contact/review channels. No reference photos, customer reviews or unverified claims are copied.
 
 ## Page-by-page experience
 - **Home:** premium navy/orange hero, service discovery cards, quick booking preview, value proposition, gallery teasers, fictional review cards, contact CTA and scripted chatbot.
