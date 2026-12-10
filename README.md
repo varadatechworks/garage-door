@@ -2,6 +2,10 @@
 
 A responsive, dependency-free Australian garage door service website and lightweight portal concept. The demo uses the supplied Garage Door logo and a premium navy, warm metallic orange and clean neutral visual system.
 
+## Reference-led direction
+
+The public Jack Garage Door website was reviewed for customer-journey patterns: repair-first messaging, prominent quote/contact actions, specific service descriptions for cables, springs, motors and servicing, offer/inclusion presentation, practical FAQs, service-area clarity and a direct review action. The Garage Door design and copy remain original. Do not reuse Jack Garage Door's contact details, prices, photos, reviews or business claims.
+
 ## Pages and experience
 
 - **Home:** premium hero, service discovery, quick booking preview, service value proposition, illustrative review cards, project inspiration, chatbot and quote CTAs.
@@ -10,8 +14,8 @@ A responsive, dependency-free Australian garage door service website and lightwe
 - **About Us:** brand approach, service principles and values. Business history and credentials remain placeholders pending verification.
 - **Contact Us:** responsive enquiry form with a local demo confirmation. No submission is transmitted.
 - **Booking:** service/date/time selection and a sample booking summary. No Calendly calendar or real appointment is connected.
-- **Analytics Dashboard:** sample traffic, engagement and conversion metrics with a local mock refresh. Not connected to GA4.
-- **Service Reminders:** fictional sample records, search, status filter, add, complete, delete and reset interactions. Records remain in browser local storage only.
+- **Analytics Dashboard:** private admin concept; removed from public navigation and requires production authentication before real data is displayed.
+- **Service Reminders:** private admin concept; production use requires authenticated access, a database and scheduled notification jobs.
 - **Privacy, Terms and Sitemap:** demo information pages and working navigation destinations.
 - **Chat assistant:** scripted responses only; no AI provider or external service is called.
 
