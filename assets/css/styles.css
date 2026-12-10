@@ -55,3 +55,6 @@ button:disabled{cursor:not-allowed;opacity:.5}
 @media(max-width:760px){.booking-layout{grid-template-columns:1fr}.booking-info{padding:24px}.booking-card{padding:21px}.bar-chart{height:155px}.review-showcase{padding:17px}}
 .demo-pill{font-size:8px;letter-spacing:1px;font-weight:900;color:#ffd17a;border:1px solid #b67b284d;background:#f5a62312;padding:5px 8px;border-radius:99px;white-space:nowrap}.topbar-inner>span:first-child{color:var(--orange)}@media(max-width:760px){.demo-pill{display:none}}
 .demo-mode .topbar:after{content:none}
+
+/* Reference-led conversion and private-admin refinements */
+.hero-copy>p{max-width:620px}.hero-actions .button{min-height:50px}.service-tile{min-height:175px}.review-showcase{border:1px solid #ffffff20}.review-quotes article{background:#ffffff0c;border:1px solid #ffffff18;border-radius:14px;padding:16px}.review-quotes .text-link{display:inline-flex;margin-top:12px;color:var(--orange);font-weight:800}.notice{padding:18px 20px;border:1px solid #f0c36d;background:#fff8e8;border-radius:12px;color:#60430d;line-height:1.6;margin:22px 0}.footer .socials a{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border:1px solid #ffffff35;border-radius:50%;font-weight:800}.page-hero p{max-width:760px;line-height:1.7}
