@@ -3,13 +3,16 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "start": "node src/server.js",
     "dev": "node --watch src/server.js",
     "test": "node --test",
     "admin:create": "node src/create-admin.js",
-    "db:migrate": "node src/migrate.js"
+    "db:migrate": "node src/migrate.js",
+    "analytics:purge": "node src/purge-analytics.js"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",
@@ -24,4 +27,4 @@
     "pg": "^8.13.1",
     "zod": "^3.24.1"
   }
-}
+}\n
