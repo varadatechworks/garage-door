@@ -16,7 +16,7 @@ const isProd = process.env.NODE_ENV === 'production';\nif (isProd && (!process.e
 if (process.env.TRUST_PROXY && process.env.TRUST_PROXY !== '0') app.set('trust proxy', Number(process.env.TRUST_PROXY));
 app.disable('x-powered-by');
 app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }));
-const origins = (process.env.CORS_ORIGINS || '').split(',').map(x => x.trim()).filter(Boolean);
+const origins = (process.env.CORS_ORIGINS || '').split(',').map(x => x.trim()).filter(Boolean);\nif (isProd && origins.length === 0) throw new Error('CORS_ORIGINS must contain the approved production website origin.');
 app.use(cors({ origin(origin, cb) { if (!origin || origins.includes(origin)) return cb(null, true); cb(new Error('Origin not allowed')); }, credentials: true }));
 app.use(express.json({ limit: '32kb', type: 'application/json' }));
 const PgSession = connectPgSimple(session);
