@@ -7,7 +7,7 @@ A static HTML/CSS/JavaScript demonstration for client review. The interface is d
 The public Jack Garage Door website was reviewed for customer-journey patterns: repair-led messaging, direct quote/contact actions, clear service taxonomy (cables, springs, motors, servicing), offer/inclusion layouts, practical FAQs, service-area clarity and a direct review action. The client authorised use of the reference's published location, contact details, service list and linked contact/review channels. No reference photos, customer reviews or unverified claims are copied.
 
 ## Page-by-page experience
-- **Home:** premium navy/orange hero, service discovery cards, quick booking preview, value proposition, gallery teasers, fictional review cards, contact CTA and scripted chatbot.
+- **Home:** four-slide navy/orange hero carousel with timed headline rotation, manual dot/arrow controls, reduced-motion support, service discovery cards, quick booking preview, value proposition, gallery teasers, fictional review cards, contact CTA and scripted chatbot.
 - **Services:** six service categories with imagery, service descriptions and enquiry links.
 - **Gallery:** filterable residential/commercial inspiration gallery. All images are stock placeholders, not completed customer jobs.
 - **About Us:** service philosophy, principles and values. Company history, team credentials and warranties require client confirmation.
@@ -19,6 +19,7 @@ The public Jack Garage Door website was reviewed for customer-journey patterns: 
 - **Chat assistant:** scripted keyword-based responses. It is not an AI service and does not transmit messages.
 
 ## Design and responsive behaviour
+- The hero carousel rotates through four service-led messages, pauses on hover/focus, supports manual controls, and disables auto-rotation for reduced-motion preferences. Current hero photography is illustrative stock and should be replaced with client-approved images.
 - Shared navy, warm orange, white and neutral palette; consistent typography, spacing, cards and calls to action.
 - Responsive layouts for desktop, tablet and mobile breakpoints.
 - Mobile navigation, visible keyboard focus, skip-to-content link, semantic labels and reduced-motion support.
