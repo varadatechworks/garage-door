@@ -14,7 +14,7 @@ The public Jack Garage Door website was reviewed for customer-journey patterns: 
 - **About Us:** brand approach, service principles and values. Business history and credentials remain placeholders pending verification.
 - **Contact Us:** responsive enquiry form with a local demo confirmation. No submission is transmitted.
 - **Booking:** service/date/time selection and a sample booking summary. No Calendly calendar or real appointment is connected.
-- **Analytics Dashboard:** private admin concept; removed from public navigation and requires production authentication before real data is displayed.
+- **Admin Portal:** dashboard, sample analytics, browser-local service reminders and business configuration. Demo login is provided for client walkthroughs; it is not production authentication.
 - **Service Reminders:** private admin concept; production use requires authenticated access, a database and scheduled notification jobs.
 - **Privacy, Terms and Sitemap:** demo information pages and working navigation destinations.
 - **Chat assistant:** scripted responses only; no AI provider or external service is called.
@@ -25,11 +25,11 @@ Open `index.html` in a browser or serve the repository root using any static HTT
 
 ## Demo data and safety
 
-All review content, customer names, ratings, analytics metrics, reminder records, booking confirmations and gallery imagery are illustrative. They are not verified business results or real customer projects. Do not enter real customer personal information. No live Calendly, Google Business Profile, social messaging, GA4, AI API, email or backend integration is configured.
+All review content, customer names, ratings, analytics metrics, reminder records, booking confirmations and gallery imagery are illustrative. They are not verified business results or real customer projects. Demo admin login: username `admin`, password `Admin@123`. This is a public, front-end-only demo credential; never reuse it for production. Do not enter real customer personal information. No live Calendly, Google Business Profile, social messaging, GA4, AI API, email or backend integration is configured.
 
 ## After client approval
 
-Plan a separate production phase for secure enquiry APIs, authentication and roles, persistent customer/reminder data, approved Google review integration, Calendly embed/webhooks, server-side AI proxy with protected secrets and rate limiting, GA4 reporting, email/SMS notifications, audit logs, privacy/consent, backups, monitoring and automated tests. Verify business phone, operating hours, service coverage, credentials, warranties, policies and all marketing claims before launch.
+Plan a separate production phase for secure enquiry APIs, server-side authentication and roles, persistent customer/reminder data, approved Google review integration, Calendly embed/webhooks, server-side AI proxy with protected secrets and rate limiting, GA4 reporting, email/SMS notifications, audit logs, privacy/consent, backups, monitoring and automated tests. Verify business phone, operating hours, service coverage, credentials, warranties, policies and all marketing claims before launch.
 
 See [docs/IMPLEMENTATION.md](docs/IMPLEMENTATION.md) for the demo boundaries and production checklist.
 
