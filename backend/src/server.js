@@ -1,5 +1,6 @@
 import 'dotenv/config';
-import express from 'express';\nimport { isIP } from 'node:net';
+import express from 'express';
+import { isIP } from 'node:net';
 import helmet from 'helmet';
 import cors from 'cors';
 import session from 'express-session';
@@ -12,11 +13,14 @@ import { pool, migrate } from './db.js';
 
 const app = express();
 const port = Number(process.env.PORT || 4000);
-const isProd = process.env.NODE_ENV === 'production';\nif (isProd && (!process.env.SESSION_SECRET || process.env.SESSION_SECRET.length < 32)) throw new Error('SESSION_SECRET must be at least 32 characters in production.');\nif (isProd && origins.length === 0) throw new Error('CORS_ORIGINS must contain the approved production website origin.');
+const isProd = process.env.NODE_ENV === 'production';
+if (isProd && (!process.env.SESSION_SECRET || process.env.SESSION_SECRET.length < 32)) throw new Error('SESSION_SECRET must be at least 32 characters in production.');
 if (process.env.TRUST_PROXY && process.env.TRUST_PROXY !== '0') app.set('trust proxy', Number(process.env.TRUST_PROXY));
 app.disable('x-powered-by');
 app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }));
-const origins = (process.env.CORS_ORIGINS || '').split(',').map(x => x.trim()).filter(Boolean);\nif (isProd && origins.length === 0) throw new Error('CORS_ORIGINS must contain the approved production website origin.');
+const origins = (process.env.CORS_ORIGINS || '').split(',').map(x => x.trim()).filter(Boolean);
+if (isProd && origins.length === 0) throw new Error('CORS_ORIGINS must contain the approved production website origin.');
+if (isProd && origins.length === 0) throw new Error('CORS_ORIGINS must contain the approved production website origin.');
 app.use(cors({ origin(origin, cb) { if (!origin || origins.includes(origin)) return cb(null, true); cb(new Error('Origin not allowed')); }, credentials: true }));
 app.use(express.json({ limit: '32kb', type: 'application/json' }));
 const PgSession = connectPgSimple(session);
