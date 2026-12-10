@@ -70,13 +70,13 @@
     const events = readEvents();
     events.push(event);
     try { localStorage.setItem(EVENTS_KEY, JSON.stringify(events.slice(-MAX_EVENTS))); } catch (_) {}
-    const endpoint = safe(cfg.analyticsApiUrl, 300);
+    const endpoint = safe(cfg.analyticsApiUrl || (cfg.apiBaseUrl ? cfg.apiBaseUrl.replace(/\\/$/,'') + '/api/v1/analytics/events' : ''), 300);
     if (endpoint) {
       try {
         await fetch(endpoint, {
           method: 'POST', credentials: 'same-origin',
           headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify(event), keepalive: true
+          body: JSON.stringify({ eventId:event.eventId, sessionId:event.sessionId, eventName:event.eventName, pagePath:event.page, referrerHost:event.referrerHost, utmSource:event.utmSource, utmMedium:event.utmMedium, utmCampaign:event.utmCampaign, browser:event.browser, browserVersion:event.browserVersion, operatingSystem:event.os, deviceType:String(event.device||'unknown').toLowerCase(), language:event.language, timezone:event.timezone, screenClass:event.screenClass, consent:true, consentVersion:'2026-12-01' }), keepalive: true
         });
       } catch (_) { /* dashboard keeps local demo events; production API health is monitored server-side */ }
     }
