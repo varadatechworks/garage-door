@@ -31,7 +31,7 @@ All review content, customer names, ratings, analytics metrics, reminder records
 
 Plan a separate production phase for secure enquiry APIs, server-side authentication and roles, persistent customer/reminder data, approved Google review integration, Calendly embed/webhooks, server-side AI proxy with protected secrets and rate limiting, GA4 reporting, email/SMS notifications, audit logs, privacy/consent, backups, monitoring and automated tests. Verify business phone, operating hours, service coverage, credentials, warranties, policies and all marketing claims before launch.
 
-See [docs/IMPLEMENTATION.md](docs/IMPLEMENTATION.md) for the demo boundaries and production checklist.
+See [docs/README.md](docs/README.md) for the documentation index, [docs/IMPLEMENTATION.md](docs/IMPLEMENTATION.md) for demo boundaries, and the calendar integration requirements, architecture, API contract, security checklist and QA plan in `docs/`.
 
 ## Demo hosting
 
