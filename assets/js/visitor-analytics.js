@@ -175,7 +175,7 @@
     if (container) render(container);
   });
   observer.observe(document.documentElement, { childList: true, subtree: true });
-  window.GarageAnalytics = { track, render, clearConsent: () => { localStorage.removeItem(CONSENT_KEY); localStorage.removeItem(EVENTS_KEY); } };
+  window.GarageAnalytics = { track, render, clearConsent: () => { localStorage.removeItem(CONSENT_KEY); localStorage.removeItem(EVENTS_KEY); }, manageConsent: () => { localStorage.removeItem(CONSENT_KEY); showConsent(); } };
   showConsent();
   if (consent()) track('page_view');
 })();
