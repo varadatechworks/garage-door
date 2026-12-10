@@ -43,6 +43,9 @@ window.GARAGE_CONFIG = {
   bookingConfirmationTemplate: "Thanks for booking with Garage Door. We will confirm your appointment shortly.",
   enquiryAcknowledgementTemplate: "Thanks for contacting Garage Door. Our team will be in touch soon.",
   reminderTemplate: "A friendly reminder about your upcoming Garage Door appointment.",
-  analyticsEnabled: false,\n  analyticsApiUrl: "",\n  analyticsRetentionDays: 30,\n  analyticsPropertyId: "",
+  analyticsEnabled: false,
+  analyticsApiUrl: "",
+  analyticsRetentionDays: 30,
+  analyticsPropertyId: "",
   chatbotMode: "lead-capture"
 };
