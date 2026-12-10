@@ -37,7 +37,7 @@
       browser, browserVersion: browserVersion.split('.')[0], os, device,
       language: safe(navigator.language, 24),
       timezone: safe(Intl.DateTimeFormat().resolvedOptions().timeZone, 64),
-      screenClass: (screen.width || 0) + 'x' + (screen.height || 0)
+      screenClass: Math.max(screen.width || 0, screen.height || 0) < 700 ? 'small' : Math.max(screen.width || 0, screen.height || 0) < 1200 ? 'medium' : 'large'
     };
   }
 
@@ -53,7 +53,7 @@
     try { referrerHost = document.referrer ? new URL(document.referrer).hostname : ''; } catch (_) {}
     return {
       referrerHost: safe(referrerHost, 120),
-      landingPage: safe(location.pathname + location.search, 240),
+      landingPage: safe(location.pathname, 180),
       utmSource: safe(params.get('utm_source'), 100),
       utmMedium: safe(params.get('utm_medium'), 100),
       utmCampaign: safe(params.get('utm_campaign'), 120)
@@ -61,7 +61,7 @@
   }
 
   async function track(eventName, extra = {}) {
-    if (!consent()) return;
+    if (!consent() || location.hash.startsWith('#admin-') || (location.hash === '#analytics' && document.querySelector('.admin-sidebar'))) return;
     const event = {
       eventId: makeId(), eventName: safe(eventName, 60), occurredAt: new Date().toISOString(),
       sessionId, page: currentPage(), ...browserInfo(), ...sourceInfo(),
@@ -159,7 +159,7 @@
     if (!target || target.closest('.gd-consent-banner') || target.closest('.visitor-intelligence')) return;
     const label = safe(target.getAttribute('aria-label') || target.textContent.trim().replace(/\s+/g, ' '), 80);
     const href = target.getAttribute('href') || '';
-    if (/^(tel:|mailto:)/i.test(href) || /messenger|whatsapp/i.test(href + ' ' + label)) track('contact_click', { actionLabel: label, actionTarget: safe(href, 180) });
+    if (/^(tel:|mailto:)/i.test(href) || /messenger|whatsapp/i.test(href + ' ' + label)) track('contact_click', { actionType: href.toLowerCase().startsWith('tel:') ? 'phone' : href.toLowerCase().startsWith('mailto:') ? 'email' : /whatsapp/i.test(href + ' ' + label) ? 'whatsapp' : 'messenger' });
     else if (href.startsWith('#booking') || /book|appointment/i.test(label)) track('booking_click', { actionLabel: label });
     else if (href.startsWith('#contact') || /quote|enquir/i.test(label)) track('enquiry_cta_click', { actionLabel: label });
   }, true);
@@ -168,9 +168,26 @@
     track(formId.toLowerCase().includes('book') ? 'booking_form_submit' : 'form_submit', { formId });
   }, true);
   window.addEventListener('hashchange', () => track('page_view'));
+  function updatePrivacyNotice() {
+    if (location.hash !== '#privacy') return;
+    const legal = document.querySelector('#app .legal-copy');
+    if (!legal || legal.dataset.analyticsNotice === 'ready') return;
+    legal.dataset.analyticsNotice = 'ready';
+    legal.innerHTML = '<h2>Demo privacy notice</h2><p>This prototype uses optional, consent-gated first-party analytics. If you choose Allow analytics, limited browser and device information, page views, selected contact/booking/enquiry actions, referrer hostname and approved campaign parameters are stored in this browser for demonstration (up to 300 events). Choosing Essential only prevents optional analytics events from being recorded.</p><p>The demo does not read or store your public IP address and does not send analytics to a server by default. IP address, ISP and approximate geographic origin can only be processed after a secure backend is implemented and the privacy notice is updated and approved. Do not enter real customer details in this prototype.</p><button type="button" class="button button-small" id="gdManageConsent">Manage analytics preferences</button><h3>Future production requirements</h3><p>Before launch, the business must approve the final privacy policy, purposes, consent choices, retention rules, IP handling, access controls and third-party integrations. This demo notice is not legal advice or a final production privacy policy.</p>';
+    legal.querySelector('#gdManageConsent').addEventListener('click', () => {
+      localStorage.removeItem(CONSENT_KEY);
+      localStorage.removeItem(EVENTS_KEY);
+      const oldBanner = document.querySelector('.gd-consent-banner');
+      if (oldBanner) oldBanner.remove();
+      showConsent();
+    });
+  }
+
   const observer = new MutationObserver(() => {
     const app = document.getElementById('app');
-    if (!app || !location.hash.startsWith('#analytics') || app.querySelector('.visitor-intelligence')) return;
+    if (!app) return;
+    if (location.hash === '#privacy') updatePrivacyNotice();
+    if (!location.hash.startsWith('#analytics') || app.querySelector('.visitor-intelligence')) return;
     const container = app.querySelector('.dashboard-page .container');
     if (container) render(container);
   });
