@@ -13,13 +13,13 @@ The public Jack Garage Door website was reviewed for customer-journey patterns: 
 - **About Us:** service philosophy, principles and values. Company history, team credentials and warranties require client confirmation.
 - **Contact Us:** responsive enquiry form with required fields and a demo-only local confirmation. The form does not submit or persist data.
 - **Booking:** service, date, preferred time and suburb selection followed by a sample summary. It does not connect to Calendly or create an appointment.
-- **Analytics Dashboard:** private admin concept. Removed from public navigation; the static preview displays an access-required message. This is not production authentication.
-- **Service Reminders:** private admin concept. Removed from public navigation; production access must be enforced by the backend, not by front-end routing.
+- **Admin Portal:** dashboard, analytics, service reminders and configuration pages behind a demo-only sign-in. The demo credentials are `admin` / `Admin@123`; credentials are checked in client-side JavaScript and are publicly inspectable. This is not security.
+- **Service Reminders:** admin module with search, status filters, add/complete/delete actions and browser localStorage sample records. Production access must be enforced by the backend, not by front-end routing.
 - **Privacy, Terms and Sitemap:** placeholder informational pages and working footer destinations.
 - **Chat assistant:** scripted keyword-based responses. It is not an AI service and does not transmit messages.
 
 ## Design and responsive behaviour
-- The hero carousel rotates through four service-led messages, pauses on hover/focus, supports manual controls, and disables auto-rotation for reduced-motion preferences. Current hero photography is illustrative stock and should be replaced with client-approved images.
+- The hero carousel pauses on hover/focus, stops while the browser tab is hidden, and respects reduced-motion preferences. Hero photography is illustrative stock pending client-approved images.
 - Shared navy, warm orange, white and neutral palette; consistent typography, spacing, cards and calls to action.
 - Responsive layouts for desktop, tablet and mobile breakpoints.
 - Mobile navigation, visible keyboard focus, skip-to-content link, semantic labels and reduced-motion support.
@@ -29,7 +29,7 @@ The public Jack Garage Door website was reviewed for customer-journey patterns: 
 Open `index.html` in a browser or serve the repository root using any static HTTP server. No package installation or build step is required.
 
 ## Demo data and safety
-All review names, ratings, counts, analytics figures, reminder records, booking confirmations and gallery imagery are fictional/illustrative. Do not represent them as verified business results or completed projects. Do not enter real customer personal information. The reminder feature uses browser localStorage for fictional sample records; users can reset the sample list. No form data or chat messages are sent to an external service.
+All review names, ratings, counts, analytics figures, reminder records, booking confirmations and gallery imagery are fictional/illustrative. Do not represent them as verified business results or completed projects. Demo login: `admin` / `Admin@123`. This credential is intentionally for a non-sensitive demo only; it is visible in the static client bundle and must be replaced before production. Do not enter real customer personal information. The reminder feature uses browser localStorage for fictional sample records; users can reset the sample list. No form data or chat messages are sent to an external service.
 
 ## Business details requiring confirmation
 Before client presentation as a factual business website, confirm the operating entity and trading name, phone number, email, service suburbs, trading hours, licences/qualifications, insurance statements, warranties, pricing approach, service terms, privacy policy, social profile URLs and approved project photos/reviews. Current contact and business details are placeholders in `assets/js/config.js`.
