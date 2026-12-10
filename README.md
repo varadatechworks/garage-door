@@ -4,7 +4,7 @@ A responsive, dependency-free Australian garage door service website and lightwe
 
 ## Reference-led direction
 
-The public Jack Garage Door website was reviewed for customer-journey patterns: repair-first messaging, prominent quote/contact actions, specific service descriptions for cables, springs, motors and servicing, offer/inclusion presentation, practical FAQs, service-area clarity and a direct review action. The Garage Door design and copy remain original. Do not reuse Jack Garage Door's contact details, prices, photos, reviews or business claims.
+The public Jack Garage Door website was reviewed for customer-journey patterns: repair-first messaging, prominent quote/contact actions, specific service descriptions for cables, springs, motors and servicing, offer/inclusion presentation, practical FAQs, service-area clarity and a direct review action. The Garage Door design and copy remain original. The client authorised reuse of the reference's published location, contact details, service list and linked contact/review channels. No reference photos, customer reviews or unverified business claims are copied.
 
 ## Pages and experience
 
