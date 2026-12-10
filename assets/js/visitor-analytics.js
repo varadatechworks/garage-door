@@ -70,7 +70,7 @@
     const events = readEvents();
     events.push(event);
     try { localStorage.setItem(EVENTS_KEY, JSON.stringify(events.slice(-MAX_EVENTS))); } catch (_) {}
-    const endpoint = safe(cfg.analyticsApiUrl || (cfg.apiBaseUrl ? cfg.apiBaseUrl.replace(/\\/$/,'') + '/api/v1/analytics/events' : ''), 300);
+    const endpoint = safe(cfg.analyticsApiUrl || (cfg.apiBaseUrl ? cfg.apiBaseUrl.replace(/\/$/,'') + '/api/v1/analytics/events' : ''), 300);
     if (endpoint) {
       try {
         await fetch(endpoint, {
