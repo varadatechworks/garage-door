@@ -187,7 +187,10 @@
     const app = document.getElementById('app');
     if (!app) return;
     if (location.hash === '#privacy') updatePrivacyNotice();
-    if (!location.hash.startsWith('#analytics') || app.querySelector('.visitor-intelligence')) return;
+    if (!location.hash.startsWith('#analytics')) return;
+    const tag = app.querySelector('.demo-tag');
+    if (tag) tag.textContent = 'LOCAL DEMO EVENTS · IP ORIGIN BACKEND PENDING';
+    if (app.querySelector('.visitor-intelligence')) return;
     const container = app.querySelector('.dashboard-page .container');
     if (container) render(container);
   });
