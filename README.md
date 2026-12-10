@@ -14,7 +14,7 @@ The public Jack Garage Door website was reviewed for customer-journey patterns: 
 - **About Us:** brand approach, service principles and values. Business history and credentials remain placeholders pending verification.
 - **Contact Us:** responsive enquiry form with a local demo confirmation. No submission is transmitted.
 - **Booking:** service/date/time selection and a sample booking summary. No Calendly calendar or real appointment is connected.
-- **Admin Portal:** dashboard, sample analytics, browser-local service reminders, business profile, notification preferences/templates and detailed Calendly/booking-slot configuration (event URL, appointment type/duration, available days/hours, intervals, notice period, booking window, buffer, daily capacity, timezone and closed dates). Demo login is provided for client walkthroughs; it is not production authentication.
+- **Admin Portal:** dashboard, sample analytics, browser-local service reminders, business profile, notification preferences/templates and calendar-provider selection (disabled, Calendly or Google Calendar), provider account/event details, appointment type/duration, available days/hours, intervals, notice period, booking window, buffer, daily capacity, timezone and closed dates. Demo login is provided for client walkthroughs; it is not production authentication.
 - **Service Reminders:** private admin concept; production use requires authenticated access, a database and scheduled notification jobs.
 - **Privacy, Terms and Sitemap:** demo information pages and working navigation destinations.
 - **Chat assistant:** scripted responses only; no AI provider or external service is called.
@@ -25,7 +25,7 @@ Open `index.html` in a browser or serve the repository root using any static HTT
 
 ## Demo data and safety
 
-All review content, customer names, ratings, analytics metrics, reminder records, booking confirmations and gallery imagery are illustrative. They are not verified business results or real customer projects. Demo admin login: username `admin`, password `Admin@123`. This is a public, front-end-only demo credential; never reuse it for production. Do not enter real customer personal information. No live Calendly availability or appointment creation, Google Business Profile, social messaging, GA4, AI API, email/SMS/WhatsApp delivery or backend integration is configured. Admin notification and booking settings are browser-local demo preferences only.
+All review content, customer names, ratings, analytics metrics, reminder records, booking confirmations and gallery imagery are illustrative. They are not verified business results or real customer projects. Demo admin login: username `admin`, password `Admin@123`. This is a public, front-end-only demo credential; never reuse it for production. Do not enter real customer personal information. No live Calendly or Google Calendar availability, OAuth connection or appointment creation, Google Business Profile, social messaging, GA4, AI API, email/SMS/WhatsApp delivery or backend integration is configured. Admin notification and booking settings are browser-local demo preferences only.
 
 ## After client approval
 
