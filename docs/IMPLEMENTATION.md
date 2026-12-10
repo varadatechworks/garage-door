@@ -3,6 +3,9 @@
 ## Purpose
 A static HTML/CSS/JavaScript demonstration for client review. The interface is designed to present the intended customer website and selected portal concepts before backend or third-party integration work is approved. It has no build step, package dependencies, server, database or production credentials.
 
+## Reference review
+The public Jack Garage Door website was reviewed for customer-journey patterns: repair-led messaging, direct quote/contact actions, clear service taxonomy (cables, springs, motors, servicing), offer/inclusion layouts, practical FAQs, service-area clarity and a direct review action. No third-party business identity, prices, contact details, reviews or photos have been copied.
+
 ## Page-by-page experience
 - **Home:** premium navy/orange hero, service discovery cards, quick booking preview, value proposition, gallery teasers, fictional review cards, contact CTA and scripted chatbot.
 - **Services:** six service categories with imagery, service descriptions and enquiry links.
@@ -10,8 +13,8 @@ A static HTML/CSS/JavaScript demonstration for client review. The interface is d
 - **About Us:** service philosophy, principles and values. Company history, team credentials and warranties require client confirmation.
 - **Contact Us:** responsive enquiry form with required fields and a demo-only local confirmation. The form does not submit or persist data.
 - **Booking:** service, date, preferred time and suburb selection followed by a sample summary. It does not connect to Calendly or create an appointment.
-- **Analytics Dashboard:** illustrative visitor, page-view, enquiry, booking-interest, traffic-source and engagement figures. Refresh is local mock behaviour, not a GA4 query.
-- **Service Reminders:** fictional records with search, status filtering, add, complete, delete and reset. Records are stored in browser localStorage and are not sent to a server.
+- **Analytics Dashboard:** private admin concept. Removed from public navigation; the static preview displays an access-required message. This is not production authentication.
+- **Service Reminders:** private admin concept. Removed from public navigation; production access must be enforced by the backend, not by front-end routing.
 - **Privacy, Terms and Sitemap:** placeholder informational pages and working footer destinations.
 - **Chat assistant:** scripted keyword-based responses. It is not an AI service and does not transmit messages.
 
