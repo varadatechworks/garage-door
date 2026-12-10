@@ -37,5 +37,8 @@ Before client presentation as a factual business website, confirm the operating 
 ## Production phase after approval
 Create a separately scoped production implementation with secure enquiry APIs, validation and abuse protection, authentication and role-based access, database-backed customer/reminder records, consent and retention controls, approved Google Business Profile/reviews integration, Calendly embed/webhooks, server-side AI provider proxy with protected secrets and rate limiting, GA4 reporting, email/SMS notification provider, audit logs, backups, monitoring and automated tests. Do not put API keys or customer data in this static repository.
 
+## Calendar integration handoff
+See [docs/README.md](README.md) for the documentation index. The calendar production handoff includes requirements and acceptance criteria, provider-neutral integration architecture, proposed REST API contract, security/privacy release checklist, QA scenarios and an architecture decision record. These documents specify future work; they do not indicate that a live provider integration exists.
+
 ## Hosting
 Netlify Free is selected for the client demo. See [DEPLOYMENT.md](../DEPLOYMENT.md). Connect the GitHub repository, use the feature branch for the initial preview, leave the build command blank and publish the repository root (`.`). Cloudflare is reserved for the future production portal.
