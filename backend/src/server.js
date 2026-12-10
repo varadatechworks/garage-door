@@ -1,5 +1,5 @@
 import 'dotenv/config';
-import express from 'express';
+import express from 'express';\nimport { isIP } from 'node:net';
 import helmet from 'helmet';
 import cors from 'cors';
 import session from 'express-session';
@@ -12,7 +12,7 @@ import { pool, migrate } from './db.js';
 
 const app = express();
 const port = Number(process.env.PORT || 4000);
-const isProd = process.env.NODE_ENV === 'production';
+const isProd = process.env.NODE_ENV === 'production';\nif (isProd && (!process.env.SESSION_SECRET || process.env.SESSION_SECRET.length < 32)) throw new Error('SESSION_SECRET must be at least 32 characters in production.');\nif (isProd && origins.length === 0) throw new Error('CORS_ORIGINS must contain the approved production website origin.');
 if (process.env.TRUST_PROXY && process.env.TRUST_PROXY !== '0') app.set('trust proxy', Number(process.env.TRUST_PROXY));
 app.disable('x-powered-by');
 app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }));
@@ -88,7 +88,7 @@ app.post('/api/v1/analytics/events', publicLimiter, async (req,res) => {
   if (!parsed.success) return res.status(400).json({ error: { code: 'VALIDATION_ERROR', message: 'Invalid analytics event.' } });
   const e = parsed.data;
   const ip = req.ip || null;
-  const ipVersion = ip ? (ip.includes(':') ? 6 : 4) : null;
+  const ipVersion = ip ? (isIP(ip) || null) : null;
   try {
     await pool.query(`INSERT INTO analytics_events
       (event_id,session_id,event_name,page_path,referrer_host,utm_source,utm_medium,utm_campaign,browser,browser_version,operating_system,device_type,language,timezone,screen_class,ip_address,ip_version,user_agent,consent_version)
