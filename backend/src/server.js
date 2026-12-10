@@ -65,7 +65,7 @@ app.get('/api/v1/health', async (_req,res) => {
 });
 app.get('/api/v1/csrf', (req,res) => res.json({ csrfToken: generateToken(req,res) }));
 
-app.post('/api/v1/admin/login', loginLimiter, async (req,res) => {
+app.post('/api/v1/admin/login', loginLimiter, doubleCsrfProtection, async (req,res) => {
   const parsed = z.object({ email: z.string().email().max(254), password: z.string().min(1).max(200) }).safeParse(req.body);
   if (!parsed.success) return res.status(400).json({ error: { code: 'VALIDATION_ERROR', message: 'Enter a valid email and password.' } });
   const result = await pool.query('SELECT id,email,password_hash,role,is_active FROM admins WHERE email=$1', [parsed.data.email.toLowerCase()]);
